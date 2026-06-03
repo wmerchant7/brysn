@@ -1,0 +1,56 @@
+{
+  "name": "jarvis-ascend",
+  "version": "0.1.0",
+  "description": "Personal Jarvis to help you 'ascend' — cross-platform, voice-enabled assistant",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "build:win": "electron-builder --win --x64",
+    "build:all": "electron-builder",
+    "package:win": "npx electron-packager . JarvisAscend --platform=win32 --arch=x64 --out=dist --overwrite",
+    "package:all": "npx electron-packager . JarvisAscend --out=dist --overwrite",
+    "package:win:zip": "npx @electron/packager . JarvisAscend --platform=win32 --arch=x64 --out=build --overwrite --prune=false",
+    "build:web": "node ./scripts/build-web.js",
+    "dist:windows": "node ./scripts/package-windows.js",
+    "dist:ios-scaffold": "node -e \"console.log('Capacitor scaffold: edit capacitor.config.json then run Capacitor commands on macOS')\""
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "archiver": "^8.0.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-packager": "^17.1.1",
+    "electron-builder": "^24.0.0"
+  }
+  ,
+  "build": {
+    "appId": "com.example.jarvisascend",
+    "productName": "JarvisAscend",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+"asar": false,
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

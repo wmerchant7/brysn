@@ -1,0 +1,52 @@
+:root{
+  --bg: #0f172a;
+  --fg: #e2e8f0;
+  --card: rgba(15,23,42,0.96);
+  --border: rgba(148,163,184,0.18);
+  --accent: #38bdf8;
+  --muted: #94a3b8;
+  --ui-scale: 1.3;
+  --radius: 22px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#020617 0%,var(--bg) 100%); color:var(--fg); transform-origin:top left; transform:scale(var(--ui-scale));}
+.app-shell{max-width:1200px;margin:0 auto;padding:34px}
+h1{font-size:2.2rem;margin:0 0 6px}
+p{margin:6px 0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:0 30px 80px rgba(0,0,0,0.22);flex:1;min-width:320px}
+.card.full{flex:100%}
+.card h3{font-size:1.2rem;margin:0}
+input,textarea,select{width:100%;border-radius:12px;border:1px solid rgba(148,163,184,0.08);background:rgba(0,0,0,0.12);color:var(--fg);padding:12px 14px;margin-top:10px}
+textarea{min-height:160px}
+button{border:none;border-radius:12px;background:var(--accent);color:#071127;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .14s,box-shadow .12s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.28)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);color:var(--fg);padding:8px 12px;border-radius:999px;margin:6px 6px 0 0}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+#response{white-space:pre-wrap;margin-top:16px;line-height:1.65}
+.status{color:var(--muted);margin-top:12px}
+#statusBar{margin-top:16px;padding:16px 20px;background:rgba(255,255,255,0.02);border:1px solid rgba(148,163,184,0.06);border-radius:16px}
+
+/* Avatar */
+#avatarCanvas{width:200px;height:200px;border-radius:14px}
+
+/* RPG */
+.quest-card{transition:transform .22s ease,box-shadow .22s; border-radius:12px;padding:12px}
+.quest-card.completed{transform:translateY(-6px) scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,0.28)}
+@keyframes badge-pop{0%{transform:scale(0.4);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+.badge{display:inline-block;margin:6px 6px 0 0;padding:10px 12px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--fg);transform-origin:center;animation:badge-pop .5s cubic-bezier(.2,.9,.2,1)}
+
+/* Customizer */
+#customizerToggle{position:fixed;right:18px;bottom:20px;background:var(--card);color:var(--fg);padding:12px;border-radius:12px;cursor:pointer;border:1px solid var(--border);z-index:90}
+#customizerPanel{position:fixed;right:18px;bottom:70px;width:320px;background:var(--card);padding:16px;border-radius:14px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,0.35);z-index:90;display:none}
+#customizerPanel h3{margin:0 0 8px}
+#customizerPanel label{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+
+/* Theme presets */
+[data-theme="light"]{--bg:#f8fafc;--fg:#071127;--card:#ffffff;--border:rgba(7,17,39,0.06);--accent:#06b6d4}
+[data-theme="focus"]{--bg:#071127;--fg:#e6eef8;--card:rgba(7,17,39,0.9);--border:rgba(56,189,248,0.16);--accent:#8b5cf6}
+
+/* Larger layout support for small screens */
+@media(max-width:900px){.app-shell{padding:18px}.card{min-width:100%}.app-shell{transform:scale(1)}}

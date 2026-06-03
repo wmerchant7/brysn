@@ -1,0 +1,4 @@
+Need to install the following packages:
+@electron/packager@20.0.0
+Ok to proceed? (y) npm error canceled
+npm error A complete log of this run can be found in: C:\Users\thaluana\AppData\Local\npm-cache\_logs\2026-06-01T17_24_28_414Z-debug-0.log

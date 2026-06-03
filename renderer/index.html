@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jarvis — Ascend</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Jarvis">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="customizerToggle" title="Open Customizer" aria-hidden="false">⚙️</div>
+    <aside id="customizerPanel" aria-hidden="true">
+      <h3>Customizer</h3>
+      <label>Accent color<input id="accentColor" type="color" value="#38bdf8" /></label>
+      <label>Background preset<select id="bgPreset"><option value="dark">Dark Nebula</option><option value="light">Soft Light</option><option value="organic">Organic Zen</option></select></label>
+      <label>UI scale<select id="uiScale"><option value="1">Normal</option><option value="1.15">Bigger</option><option value="1.3" selected>Big</option><option value="1.5">Huge</option></select></label>
+      <label>Card radius<input id="cardRadius" type="range" min="6" max="36" value="22" /></label>
+      <div style="display:flex; gap:8px; margin-top:8px;"><button id="applyPreset">Apply</button><button id="savePreset">Save Preset</button><button id="closeCustomizer">Close</button></div>
+      <hr />
+      <h4>Jarvis Assistant</h4>
+      <p class="status">Ask Jarvis to "Make it calmer" or "Make it more neon" and it will set a theme for you.</p>
+      <textarea id="jarvisCustomizerInput" placeholder="Tell Jarvis how to style the app..." rows="3"></textarea>
+      <div style="display:flex; gap:8px; margin-top:8px;"><button id="jarvisApply">Customize with Jarvis</button></div>
+    </aside>
+    <div class="app-shell">
+      <header>
+        <h1>Jarvis — Ascend</h1>
+        <p>Core focus: make you a superhuman across mind, body and soul. Persistent goals, habits, journal, voice and API-backed coaching.</p>
+        <p id="statusBar" class="status">Ready to ascend. Add a goal and ask Jarvis for a plan.</p>
+      </header>
+
+      <div class="row">
+        <div class="card">
+          <h3>Profile & Theme</h3>
+          <label for="themeSelect">Choose a theme</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light Ascend</option>
+            <option value="dark">Dark Mastery</option>
+            <option value="focus">Focus Flow</option>
+          </select>
+          <p class="status">Theme updates instantly and stores across sessions.</p>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div class="actions">
+            <button class="quick" data-action="daily">Daily Ascend Routine</button>
+            <button class="quick" data-action="focus">Focus Sprint Plan</button>
+            <button class="quick" data-action="reset">Mental Reset Guide</button>
+            <button class="quick" data-action="learn">Skill Growth Path</button>
+          </div>
+          <p class="status">Tap one to ask Jarvis a structured plan without typing.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <h3>Ascension Room</h3>
+          <p class="status">Your RPG-like habit room with avatar stats, energy, XP and quests.</p>
+          <div id="rpgStats"><strong>Level</strong> <span id="levelValue">1</span> · <strong>XP</strong> <span id="xpValue">0</span> · <strong>Energy</strong> <span id="energyValue">100</span></div>
+          <button id="restButton">Rest & Recover +20 Energy</button>
+          <div id="questList" style="margin-top: 18px;"></div>
+          <div id="badgeList" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <h3>Avatar Room</h3>
+          <p class="status">Customize your pixel avatar and outfit — drag to reposition.</p>
+          <canvas id="avatarCanvas" width="160" height="160" style="background:rgba(0,0,0,0.06); border-radius:12px; display:block; margin-top:12px;"></canvas>
+          <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+            <label>Outfit: <select id="outfitSelect"><option value="0">Base</option><option value="1">Hood</option><option value="2">Cape</option></select></label>
+            <label>Color: <input id="avatarColor" type="color" value="#38bdf8" /></label>
+            <button id="randomizeAvatar">Randomize</button>
+            <button id="saveAvatar">Save Avatar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <h3>Goals</h3>
+          <input id="goalInput" placeholder="Add a goal (e.g. Learn Rust, meditate daily)" />
+          <button id="addGoal">Add Goal</button>
+          <div id="goalsList"></div>
+        </div>
+
+        <div class="card">
+          <h3>Habits</h3>
+          <input id="habitInput" placeholder="Add a habit (e.g. morning cold plunge)" />
+          <button id="addHabit">Add Habit</button>
+          <div id="habitsList"></div>
+        </div>
+      </div>
+
+      <div class="card full">
+        <h3>Journal</h3>
+        <textarea id="journalInput" placeholder="Write your daily focus, insights, or ascension notes..."></textarea>
+        <button id="saveJournal">Save Journal Entry</button>
+        <p class="status">Journal entries are stored locally and available each time.</p>
+        <div id="journalEntriesList" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="card full">
+        <h3>Talk to Jarvis</h3>
+        <textarea id="message" rows="5" placeholder="Ask Jarvis for a plan, workout, study schedule or ritual..."></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:12px;">
+          <button id="send">Send</button>
+          <label><input type="checkbox" id="tts" checked /> Speak responses</label>
+          <label><input type="checkbox" id="neuralTts" checked /> Neural voice</label>
+          <button id="voice">Start Voice Input</button>
+          <button id="recordVoice">Record Voice</button>
+        </div>
+        <audio id="neuralPlayer" controls style="display:none; width:100%; margin-top:16px;"></audio>
+        <div id="response"></div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+    <script src="customizer.js"></script>
+  </body>
+</html>

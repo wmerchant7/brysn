@@ -1,0 +1,5 @@
+
+> jarvis-ascend@0.1.0 package:win
+> npx electron-packager . JarvisAscend --platform=win32 --arch=x64 --out=dist --overwrite --asar
+
+Packaging app for platform win32 x64 using electron v42.3.0

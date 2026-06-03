@@ -1,0 +1,36 @@
+name: Build iOS scaffold (Capacitor)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  ios-scaffold:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Capacitor CLI
+        run: npm install @capacitor/cli @capacitor/core --no-audit --no-fund
+
+      - name: Add iOS platform (create if missing)
+        run: |
+          npx cap add ios || true
+          npx cap copy ios || true
+
+      - name: Zip iOS project
+        run: zip -r ios-scaffold.zip ios || true
+
+      - name: Upload iOS scaffold artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JarvisAscend-ios-scaffold
+          path: ios-scaffold.zip

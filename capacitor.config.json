@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.jarvis",
+  "appName": "JarvisAscend",
+  "webDir": "renderer",
+  "bundledWebRuntime": false
+}

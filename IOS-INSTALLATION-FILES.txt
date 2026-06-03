@@ -1,0 +1,10 @@
+JarvisAscend iOS install package and files
+
+Use these files to install the app on iOS or build a native wrapper:
+
+- JarvisAscend-web.zip       # ready-to-use PWA package
+- renderer/                  # web app source (HTML/CSS/JS/assets)
+- capacitor.config.json      # native wrapper configuration for iOS
+- README-IOS.md              # step-by-step iOS install instructions
+- netlify.toml               # optional Netlify deploy config for hosting
+- vercel.json                # optional Vercel deploy config for hosting
